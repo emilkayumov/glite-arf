@@ -35,8 +35,9 @@ METRICS_RESULTS_README: Path = overview_section_readme(
 )
 METRICS_RESULTS_TITLE: str = "Metrics Results"
 
+# Subpages are written directly into the section dir (overview/metrics-results/),
+# the same depth as the section README, so they link out with the section prefix.
 _SECTION_REL: str = "../../"
-_SUBPAGE_REL: str = "../../../"
 
 
 # ---------------------------------------------------------------------------
@@ -213,7 +214,7 @@ def materialize_metric_results(
             content=normalize_markdown(
                 content=_format_metric_subpage(
                     metric=metric,
-                    rel=_SUBPAGE_REL,
+                    rel=_SECTION_REL,
                     task_name_map=task_name_map,
                 ),
             ),
